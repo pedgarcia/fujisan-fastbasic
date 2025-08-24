@@ -1,0 +1,31 @@
+{
+    "comments": {
+        "lineComment": "'",
+        "blockComment": ["REM ", ""]
+    },
+    "brackets": [
+        ["(", ")"],
+        ["[", "]"]
+    ],
+    "autoClosingPairs": [
+        ["(", ")"],
+        ["[", "]"],
+        ["\"", "\""]
+    ],
+    "surroundingPairs": [
+        ["(", ")"],
+        ["[", "]"],
+        ["\"", "\""]
+    ],
+    "folding": {
+        "markers": {
+            "start": "^\\s*(PROC|PROCEDURE|FOR|WHILE|REPEAT|IF)\\b",
+            "end": "^\\s*(ENDPROC|END PROC|NEXT|WEND|UNTIL|ENDIF|END IF)\\b"
+        }
+    },
+    "wordPattern": "(-?\\d*\\.\\d\\w*)|([^\\`\\~\\!\\@\\#\\%\\^\\&\\*\\(\\)\\-\\=\\+\\[\\{\\]\\}\\\\\\|\\;\\:\\'\\\"\\,\\.\\<\\>\\/\\?\\s]+)",
+    "indentationRules": {
+        "increaseIndentPattern": "^\\s*(PROC|PROCEDURE|FOR|WHILE|REPEAT|IF|ELSE|ELIF)\\b.*$",
+        "decreaseIndentPattern": "^\\s*(ENDPROC|END PROC|NEXT|WEND|UNTIL|ENDIF|END IF|ELSE|ELIF)\\b.*$"
+    }
+}

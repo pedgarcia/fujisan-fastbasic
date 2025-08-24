@@ -1,0 +1,6 @@
+{
+  "kiroAgent.configureMCP": "Disabled",
+  "fujisan-fastbasic.compilerPath": "/Users/pgarcia/dev/atari/fastbasic/build/bin/fb",
+  "fujisan-fastbasic.fujisanPath": "/Applications/Fujisan.app",
+  "fujisan-fastbasic.compilerFlags": ["-g"]
+}

@@ -1,0 +1,272 @@
+{
+  "name": "fujisan-fastbasic",
+  "displayName": "Fujisan FastBasic",
+  "version": "1.0.0",
+  "publisher": "pgarcia",
+  "description": "FastBasic development for Atari 8-bit with Fujisan emulator integration - build, deploy, and debug via TCP",
+  "author": "Pablo Garcia",
+  "license": "MIT",
+  "keywords": [
+    "atari",
+    "fastbasic",
+    "fujisan",
+    "8-bit",
+    "debugger"
+  ],
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "icon": "images/icon.png",
+  "categories": [
+    "Debuggers",
+    "Programming Languages"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pgarcia/fujisan-fastbasic"
+  },
+  "bugs": {
+    "url": "https://github.com/pgarcia/fujisan-fastbasic/issues"
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "publish": "vsce publish",
+    "vscode:prepublish": "npm run compile",
+    "lint": "eslint src --ext ts",
+    "test": "npm run compile && node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.0.0",
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.75.0",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "@vscode/debugadapter": "^1.59.0",
+    "@vscode/debugadapter-testsupport": "^1.59.0",
+    "await-notify": "^1.0.1",
+    "eslint": "^8.28.0",
+    "typescript": "^4.9.3",
+    "vsce": "^2.15.0"
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onDebugResolve:fastbasic",
+    "onDebugDynamicConfigurations:fastbasic",
+    "onCommand:fujisan-fastbasic.getProgramName",
+    "onLanguage:fastbasic",
+    "onCommand:fujisan-fastbasic.buildAndRun",
+    "onCommand:fujisan-fastbasic.buildAndRunNoReset",
+    "onCommand:fujisan-fastbasic.build",
+    "onCommand:fujisan-fastbasic.startFujisan"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "fastbasic",
+        "aliases": [
+          "FastBasic",
+          "Atari FastBasic"
+        ],
+        "extensions": [
+          ".bas",
+          ".fb"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "fastbasic",
+        "scopeName": "source.fastbasic",
+        "path": "./syntaxes/fastbasic.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "fujisan-fastbasic.buildAndRun",
+        "title": "Build and Run in Fujisan",
+        "category": "FastBasic",
+        "icon": "$(play)",
+        "enablement": "resourceExtname == .bas || resourceExtname == .fb"
+      },
+      {
+        "command": "fujisan-fastbasic.buildAndRunNoReset",
+        "title": "Build and Run in Fujisan (No Reset)",
+        "category": "FastBasic",
+        "icon": "$(run)",
+        "enablement": "resourceExtname == .bas || resourceExtname == .fb"
+      },
+      {
+        "command": "fujisan-fastbasic.build",
+        "title": "Build FastBasic Program",
+        "category": "FastBasic",
+        "icon": "$(tools)",
+        "enablement": "resourceExtname == .bas || resourceExtname == .fb"
+      },
+      {
+        "command": "fujisan-fastbasic.startFujisan",
+        "title": "Start Fujisan Emulator",
+        "category": "FastBasic"
+      },
+      {
+        "command": "fujisan-fastbasic.debugFile",
+        "title": "Debug File",
+        "category": "FastBasic Debug",
+        "enablement": "!inDebugMode && resourceExtname == .bas || resourceExtname == .fb",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "fujisan-fastbasic.runFile",
+        "title": "Run File",
+        "category": "FastBasic Debug",
+        "enablement": "!inDebugMode && resourceExtname == .bas || resourceExtname == .fb",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "fujisan-fastbasic.runFile",
+          "when": "resourceExtname == .bas || resourceExtname == .fb",
+          "group": "navigation@1"
+        },
+        {
+          "command": "fujisan-fastbasic.debugFile",
+          "when": "resourceExtname == .bas || resourceExtname == .fb",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "fujisan-fastbasic.debugFile",
+          "when": "resourceExtname == .bas || resourceExtname == .fb"
+        },
+        {
+          "command": "fujisan-fastbasic.runFile",
+          "when": "resourceExtname == .bas || resourceExtname == .fb"
+        }
+      ]
+    },
+    "breakpoints": [
+      {
+        "language": "fastbasic"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "fastbasic",
+        "languages": [
+          "fastbasic"
+        ],
+        "label": "FastBasic Fujisan Debug",
+        "program": "./out/debugAdapter.js",
+        "runtime": "node",
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Path to the FastBasic source file to debug",
+                "default": "${file}"
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "description": "Stop at the first line of the program",
+                "default": false
+              },
+              "trace": {
+                "type": "boolean",
+                "description": "Enable logging of the Debug Adapter Protocol",
+                "default": false
+              },
+              "compilerPath": {
+                "type": "string",
+                "description": "Path to FastBasic compiler (will be auto-detected if not specified)"
+              },
+              "fujisanHost": {
+                "type": "string",
+                "description": "Fujisan TCP server host",
+                "default": "localhost"
+              },
+              "fujisanPort": {
+                "type": "number",
+                "description": "Fujisan TCP server port",
+                "default": 6502
+              },
+              "coldBoot": {
+                "type": "boolean",
+                "description": "Perform cold boot before loading program",
+                "default": true
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "fastbasic",
+            "request": "launch",
+            "name": "Debug FastBasic in Fujisan",
+            "program": "${file}",
+            "stopOnEntry": false,
+            "coldBoot": true
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "FastBasic: Debug in Fujisan",
+            "description": "Debug a FastBasic program using Fujisan emulator",
+            "body": {
+              "type": "fastbasic",
+              "request": "launch",
+              "name": "Debug FastBasic in Fujisan",
+              "program": "^\"${1:${file}}\"",
+              "stopOnEntry": false,
+              "coldBoot": true
+            }
+          }
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "Fujisan FastBasic",
+      "properties": {
+        "fujisan-fastbasic.compilerPath": {
+          "type": "string",
+          "description": "Path to FastBasic compiler executable"
+        },
+        "fujisan-fastbasic.fujisanPath": {
+          "type": "string",
+          "description": "Path to Fujisan emulator",
+          "default": "/Applications/Fujisan.app"
+        },
+        "fujisan-fastbasic.fujisanHost": {
+          "type": "string",
+          "description": "Fujisan TCP server host",
+          "default": "localhost"
+        },
+        "fujisan-fastbasic.fujisanPort": {
+          "type": "number",
+          "description": "Fujisan TCP server port",
+          "default": 6502
+        },
+        "fujisan-fastbasic.autoStartTcpServer": {
+          "type": "boolean",
+          "description": "Automatically start Fujisan TCP server when debugging",
+          "default": true
+        },
+        "fujisan-fastbasic.compilerFlags": {
+          "type": "array",
+          "description": "Additional compiler flags",
+          "default": [
+            "-g"
+          ]
+        }
+      }
+    }
+  }
+}

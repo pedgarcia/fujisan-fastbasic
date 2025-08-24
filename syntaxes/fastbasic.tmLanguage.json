@@ -1,0 +1,188 @@
+{
+    "name": "FastBasic",
+    "scopeName": "source.fastbasic",
+    "patterns": [
+        {
+            "include": "#comments"
+        },
+        {
+            "include": "#strings"
+        },
+        {
+            "include": "#numbers"
+        },
+        {
+            "include": "#keywords"
+        },
+        {
+            "include": "#functions"
+        },
+        {
+            "include": "#variables"
+        },
+        {
+            "include": "#operators"
+        }
+    ],
+    "repository": {
+        "comments": {
+            "patterns": [
+                {
+                    "name": "comment.line.apostrophe.fastbasic",
+                    "match": "'.*$"
+                },
+                {
+                    "name": "comment.line.rem.fastbasic",
+                    "match": "\\b(?i)REM\\b.*$"
+                },
+                {
+                    "name": "comment.line.dot.fastbasic",
+                    "match": "^\\..*$"
+                }
+            ]
+        },
+        "strings": {
+            "patterns": [
+                {
+                    "name": "string.quoted.double.fastbasic",
+                    "begin": "\"",
+                    "end": "\"",
+                    "patterns": [
+                        {
+                            "name": "constant.character.escape.fastbasic",
+                            "match": "\\\\[0-9]+"
+                        }
+                    ]
+                }
+            ]
+        },
+        "numbers": {
+            "patterns": [
+                {
+                    "name": "constant.numeric.hex.fastbasic",
+                    "match": "\\$[0-9A-Fa-f]+\\b"
+                },
+                {
+                    "name": "constant.numeric.hex.fastbasic",
+                    "match": "\\&[0-9A-Fa-f]+\\b"
+                },
+                {
+                    "name": "constant.numeric.binary.fastbasic",
+                    "match": "%[01]+\\b"
+                },
+                {
+                    "name": "constant.numeric.float.fastbasic",
+                    "match": "\\b\\d+\\.\\d+\\b"
+                },
+                {
+                    "name": "constant.numeric.integer.fastbasic",
+                    "match": "\\b\\d+\\b"
+                }
+            ]
+        },
+        "keywords": {
+            "patterns": [
+                {
+                    "name": "keyword.control.flow.fastbasic",
+                    "match": "\\b(?i)(IF|THEN|ELSE|ELIF|ENDIF|FOR|TO|STEP|NEXT|WHILE|WEND|REPEAT|UNTIL|DO|LOOP|EXIT|CONTINUE)\\b"
+                },
+                {
+                    "name": "keyword.control.goto.fastbasic",
+                    "match": "\\b(?i)(GOTO|GOSUB|RETURN|ON|TRAP)\\b"
+                },
+                {
+                    "name": "keyword.other.fastbasic",
+                    "match": "\\b(?i)(PROC|ENDPROC|EXEC|DATA|READ|RESTORE|DIM|CLR|END|STOP|PAUSE|RUN|CONT)\\b"
+                },
+                {
+                    "name": "keyword.io.fastbasic",
+                    "match": "\\b(?i)(PRINT|INPUT|GET|PUT|OPEN|CLOSE|NOTE|POINT|XIO|BGET|BPUT|POKE|DPOKE|MOVE|MSET)\\b"
+                },
+                {
+                    "name": "keyword.graphics.fastbasic",
+                    "match": "\\b(?i)(GRAPHICS|PLOT|DRAWTO|LOCATE|POSITION|SETCOLOR|COLOR|CLS|TEXT)\\b"
+                },
+                {
+                    "name": "keyword.sound.fastbasic",
+                    "match": "\\b(?i)(SOUND|DSOUND)\\b"
+                },
+                {
+                    "name": "keyword.declaration.fastbasic",
+                    "match": "\\b(?i)(LET|DIM)\\b"
+                }
+            ]
+        },
+        "functions": {
+            "patterns": [
+                {
+                    "name": "support.function.math.fastbasic",
+                    "match": "\\b(?i)(ABS|SGN|INT|SQR|LOG|EXP|SIN|COS|ATN|RND|RAND)\\b"
+                },
+                {
+                    "name": "support.function.string.fastbasic",
+                    "match": "\\b(?i)(LEN|VAL|STR\\$|CHR\\$|ASC|LEFT\\$|RIGHT\\$|MID\\$)\\b"
+                },
+                {
+                    "name": "support.function.memory.fastbasic",
+                    "match": "\\b(?i)(PEEK|DPEEK|ADR|USR|FRE)\\b"
+                },
+                {
+                    "name": "support.function.io.fastbasic",
+                    "match": "\\b(?i)(KEY|STICK|STRIG|PADDLE|PTRIG)\\b"
+                },
+                {
+                    "name": "support.function.screen.fastbasic",
+                    "match": "\\b(?i)(SCRN)\\b"
+                },
+                {
+                    "name": "support.function.other.fastbasic",
+                    "match": "\\b(?i)(TIME|ERR)\\b"
+                }
+            ]
+        },
+        "variables": {
+            "patterns": [
+                {
+                    "name": "variable.array.fastbasic",
+                    "match": "\\b[A-Za-z][A-Za-z0-9_]*(?:\\$|%)?\\s*(?=\\()"
+                },
+                {
+                    "name": "variable.string.fastbasic",
+                    "match": "\\b[A-Za-z][A-Za-z0-9_]*\\$\\b"
+                },
+                {
+                    "name": "variable.integer.fastbasic",
+                    "match": "\\b[A-Za-z][A-Za-z0-9_]*%\\b"
+                },
+                {
+                    "name": "variable.other.fastbasic",
+                    "match": "\\b[A-Za-z][A-Za-z0-9_]*\\b"
+                }
+            ]
+        },
+        "operators": {
+            "patterns": [
+                {
+                    "name": "keyword.operator.logical.fastbasic",
+                    "match": "\\b(?i)(AND|OR|NOT|XOR)\\b"
+                },
+                {
+                    "name": "keyword.operator.bitwise.fastbasic",
+                    "match": "&|\\||\\^|~"
+                },
+                {
+                    "name": "keyword.operator.comparison.fastbasic",
+                    "match": "<=|>=|<>|<|>|="
+                },
+                {
+                    "name": "keyword.operator.arithmetic.fastbasic",
+                    "match": "\\+|\\-|\\*|\\/|\\\\|MOD"
+                },
+                {
+                    "name": "keyword.operator.assignment.fastbasic",
+                    "match": "="
+                }
+            ]
+        }
+    }
+}
