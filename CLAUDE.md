@@ -138,6 +138,29 @@ syntaxes/
 - Integration tests for compiler
 - Mock Fujisan TCP server for testing
 
+## Current Status (August 2024)
+
+### Working Features
+- ✅ FastBasic syntax highlighting
+- ✅ Compilation with FastBasic compiler
+- ✅ XEX deployment to Fujisan via TCP
+- ✅ Cold boot and no-reset deployment modes
+- ✅ Symbol table parsing from .lbl files
+- ✅ TCP communication protocol implementation
+- ✅ Basic Debug Adapter Protocol structure
+
+### Known Issues
+- ❌ Breakpoints set but don't trigger correctly
+- ❌ Position tracking shows wrong line when stopped
+- ❌ Step debugging not working reliably
+- ❌ Variable inspection UI not implemented
+- ❌ Memory/register views not implemented
+
+### Technical Challenges
+- The program completes execution before breakpoints can trigger
+- PC (Program Counter) mapping to source lines needs adjustment
+- Need to investigate timing between `debug.load_xex_for_debug` and breakpoint setting
+
 ## Common Issues and Solutions
 
 ### Fujisan Not Connected
@@ -147,13 +170,13 @@ syntaxes/
 
 ### Compiler Not Found
 - Configure compiler path in settings
-- Download FastBasic for your platform
-- Add to PATH or specify full path
+- Download FastBasic for your platform (binary is named 'fb')
+- Default location: `/Users/pgarcia/dev/atari/fastbasic/build/bin/fb`
 
-### Breakpoints Not Working
-- Ensure program compiled with `-g` flag
-- Check `.lbl` file exists
-- Verify symbol table loaded correctly
+### Breakpoints Not Working (Current Known Issue)
+- This is a known issue under investigation
+- The program runs to completion before breakpoints trigger
+- Symbol table mapping is correct but execution timing is problematic
 
 ## Future Enhancements
 

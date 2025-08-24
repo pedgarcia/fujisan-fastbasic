@@ -2,14 +2,19 @@
 
 A VSCode extension for FastBasic development with Fujisan emulator integration. Build, deploy, and debug FastBasic programs directly from VSCode using Fujisan's TCP server API.
 
+## Current Status
+
+⚠️ **Note**: This extension is in active development. While compilation and deployment work reliably, the debugging features (breakpoints, stepping) are not yet fully functional. See [Known Issues](#known-issues) for details.
+
 ## Features
 
 - **Syntax Highlighting**: Full FastBasic language support
 - **Build Integration**: Compile FastBasic programs with a single command
 - **Direct Deployment**: Load compiled XEX files directly into Fujisan emulator
-- **Full Debugging**: Set breakpoints, step through code, inspect variables
+- **Multiple Deploy Modes**: With cold boot (clean state) or without reset (preserve memory)
 - **TCP Communication**: Uses Fujisan's TCP server for real-time control
 - **Cross-Platform**: Works on macOS, Windows, and Linux
+- **Debugging Support** (in development): Breakpoints, stepping, variable inspection
 
 ## Requirements
 
@@ -34,9 +39,10 @@ A VSCode extension for FastBasic development with Fujisan emulator integration. 
 
 ### Commands
 
-- **Build and Run in Fujisan** (`Cmd+Shift+R`): Compile and run the current file
-- **Build FastBasic Program** (`Cmd+Shift+B`): Compile only
-- **Debug File** (`F5`): Start debugging session
+- **Build and Run in Fujisan**: Compile, perform cold boot, and run the current file
+- **Build and Run in Fujisan (No Reset)**: Compile and run without cold boot (preserves memory state)
+- **Build FastBasic Program**: Compile only without running
+- **Debug File** (`F5`): Start debugging session (currently limited functionality)
 - **Start Fujisan Emulator**: Launch Fujisan if not running
 
 ### Configuration
@@ -123,6 +129,22 @@ npm test
 npm run package
 ```
 
+## Known Issues
+
+### Debugging Limitations
+- **Breakpoints**: Breakpoints can be set but may not trigger correctly during execution
+- **Position Tracking**: The debugger may not show the correct line when stopped
+- **Variable Inspection**: Not fully implemented in the UI
+- **Memory/Register Views**: Not yet implemented
+
+### Working Features
+- ✅ Syntax highlighting for FastBasic
+- ✅ Compilation with FastBasic compiler
+- ✅ Loading and running XEX files in Fujisan
+- ✅ Cold boot and no-reset deployment modes
+- ✅ TCP communication with Fujisan
+- ✅ Symbol table parsing from .lbl files
+
 ## License
 
 MIT
@@ -132,3 +154,4 @@ MIT
 - Based on concepts from the original vscode-fastbasic-debugger by Eric Carr
 - Uses Fujisan emulator's TCP server API
 - FastBasic compiler by dmsc
+- Developed by Paulo Garcia - 8bitrelics.com
