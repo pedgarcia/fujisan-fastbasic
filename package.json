@@ -2,9 +2,9 @@
   "name": "fujisan-fastbasic",
   "displayName": "Fujisan FastBasic",
   "version": "1.0.0",
-  "publisher": "pgarcia",
+  "publisher": "8bitrelics",
   "description": "FastBasic development for Atari 8-bit with Fujisan emulator integration - build, deploy, and debug via TCP",
-  "author": "Pablo Garcia",
+  "author": "Paulo Garcia <8bitrelics.com>",
   "license": "MIT",
   "keywords": [
     "atari",
